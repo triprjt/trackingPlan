@@ -1,0 +1,23 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+tracking-plan/node_modules
+tracking-plan/.pnp
+tracking-plan/.pnp.js
+
+# testing
+tracking-plan/coverage
+
+# production
+tracking-plan/build
+
+# misc
+tracking-plan/.DS_Store
+tracking-plan/.env.local
+tracking-plan/.env.development.local
+tracking-plan/.env.test.local
+tracking-plan/.env.production.local
+
+tracking-plan/npm-debug.log*
+tracking-plan/yarn-debug.log*
+tracking-plan/yarn-error.log*
