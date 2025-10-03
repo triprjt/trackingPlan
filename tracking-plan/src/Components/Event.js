@@ -219,33 +219,33 @@ const Events = () => {
         valid = false;
       }
     }
-    if (valid) {
-      if (trackingPlan.name) {
-        const trackingPlanToSave = {
-          ...trackingPlan,
-          rules: { events: eventsToAdd },
-          source: source,
-        };
-        const { success, error } = await DBService.saveTrackingPlanToDB(
-          trackingPlanToSave
-        );
-        if (success) {
-          setTrackingPlanFormStatus(success);
-          setTimeout(() => {
-            setTrackingPlanFormStatus("");
-          }, 1500);
-        } else {
-          setTrackingPlanFormStatus(error);
-          setTimeout(() => {
-            setTrackingPlanFormStatus("");
-          }, 1500);
-        }
-      } else if (trackingPlan.description && !trackingPlan.name) {
-        trackingPlanNameRef.current.focus();
-        setTrackingPlanFormStatus(
-          "Name should not be empty. It is a required field."
-        );
+
+    if (trackingPlan.name) {
+      const trackingPlanToSave = {
+        ...trackingPlan,
+        rules: { events: eventsToAdd },
+        source: source,
+      };
+      const { success, error } = await DBService.saveTrackingPlanToDB(
+        trackingPlanToSave
+      );
+      if (success) {
+        setTrackingPlanFormStatus(success);
+        setTimeout(() => {
+          setTrackingPlanFormStatus("");
+        }, 1500);
+        setTrackingPlan({});
+      } else {
+        setTrackingPlanFormStatus(error);
+        setTimeout(() => {
+          setTrackingPlanFormStatus("");
+        }, 1500);
       }
+    } else if (trackingPlan.description && !trackingPlan.name) {
+      trackingPlanNameRef.current.focus();
+      setTrackingPlanFormStatus(
+        "Name should not be empty. It is a required field."
+      );
     }
   };
 
@@ -265,8 +265,8 @@ const Events = () => {
 
   return (
     <div
-      className="container mx-auto px-4"
-      style={{ height: "600px", overflowY: "auto" }}
+      className="container mt-10 mx-auto px-4"
+      style={{ height: "800px", overflowY: "auto" }}
     >
       {/* start tracking plan component */}
       <label className="block text-left text-base font-bold mb-4">

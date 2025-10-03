@@ -37,7 +37,7 @@ deactivate () {
 # unset irrelevant variables
 deactivate nondestructive
 
-VIRTUAL_ENV="/Users/trip/git/djangoNew/trackingList/alps"
+VIRTUAL_ENV="/Users/trip/git/newTrackingPlan/TrackingPlan/alps"
 export VIRTUAL_ENV
 
 _OLD_VIRTUAL_PATH="$PATH"

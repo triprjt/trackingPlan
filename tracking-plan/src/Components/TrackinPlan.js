@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import Modal from "../UI/Modal";
 import DBService from "../Service/DBService";
-import SourceInputForm from "./SourceInputForm";
 
 const TrackingPlan = ({
   trackingPlan,
@@ -34,7 +32,11 @@ const TrackingPlan = ({
         setStatus("This source is already assigned to a Tracking Plan.");
       }
     } catch (error) {
-      setStatus("Source name is available");
+      if (source_name.length === 0) {
+        setStatus("Name should not be empty");
+      } else {
+        setStatus("Source name is available");
+      }
     }
   };
   const handleSaveSource = async (sourceName) => {
@@ -43,7 +45,6 @@ const TrackingPlan = ({
     };
     try {
       const response = await DBService.saveSourceToDB(sourceData);
-
       setTimeout(() => {
         onChange("source", sourceName);
       }, 0);

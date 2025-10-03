@@ -29,7 +29,7 @@ end
 # unset irrelevant variables
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV "/Users/trip/git/djangoNew/trackingList/alps"
+set -gx VIRTUAL_ENV "/Users/trip/git/newTrackingPlan/TrackingPlan/alps"
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/bin" $PATH
